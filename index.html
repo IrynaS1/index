@@ -1,61 +1,734 @@
-<!DOCTYPE html>
+  <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кнопка открытия поиска</title>
-  <link rel="preconnect" href="https://api.searchbooster.net" crossorigin>
-  <link rel="preconnect" href="https://cdn2.searchbooster.net" crossorigin>
-  <link rel="preconnect" href="https://api.stage1.searchbooster.io" crossorigin>
-  <link rel="preconnect" href="https://cdn.searchbooster.io" crossorigin>
-  <link rel="preconnect" href="https://cdn.stage.searchbooster.io" crossorigin>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, sans-serif;
-      background: #f4f6f8;
-      color: #1c2430;
-    }
-    main {
-      text-align: center;
-    }
-    button {
-      font: inherit;
-      font-size: 18px;
-      padding: 14px 28px;
-      border: 0;
-      border-radius: 8px;
-      background: #2457d6;
-      color: #fff;
-      cursor: pointer;
-    }
-    p {
-      margin-top: 16px;
-      color: #5c6b7a;
-    }
-    code {
-      font-size: 15px;
-      color: #1c2430;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <button type="button" id="search-open">Открыть поиск</button>
-    <p>Идентификатор кнопки: <code>search-open</code></p>
-  </main>
-  <script data-skip-moving="true">
-    var sbRegionId = '';
-    var sbUserId = '';
-    var sbSegmentId = '';
-    var sbScript = document.createElement('script');
-    sbScript.src = 'https://cdn.stage.searchbooster.io/scripts/widget/a84b0bb3-bc47-4efc-9132-68a126d6434c/main.js';
-    sbScript.setAttribute('data-sb-init-script', 1);
-    sbScript.async = true;
-    document.head.appendChild(sbScript);
-  </script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+
+    <title>AdBooster — зарабатывайте на рекламе в поиске вашего сайта</title>
+    <meta
+      name="description"
+      content="AdBooster превращает поиск и каталог вашего интернет-магазина в рекламную площадку. Поставщики платят за продвижение своих товаров — вы получаете дополнительный доход без вложений."
+    />
+    <meta name="robots" content="index,follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="AdBooster — новый источник дохода для интернет-магазинов" />
+    <meta
+      property="og:description"
+      content="Поставщики и бренды платят за продвижение товаров в вашем поиске и каталоге. Вы контролируете, что и где показывать. Прозрачная отчётность до каждой продажи."
+    />
+    <meta property="og:image" content="assets/og.svg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AdBooster — реклама поставщиков на вашем сайте = ваш доход" />
+    <meta
+      name="twitter:description"
+      content="Превратите поиск и каталог в рекламную площадку. Поставщики платят — вы зарабатываете. Полный контроль и прозрачная аналитика."
+    />
+    <meta name="twitter:image" content="assets/og.svg" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/logo.svg" as="image" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Runtime config (заполнит заказчик) -->
+    <meta name="adbooster:lead-endpoint" content="" />
+    <meta name="adbooster:lead-mailto" content="sales@searchbooster.io" />
+    <meta name="adbooster:company-name" content="SearchBooster" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="AdBooster — на главную">
+          <img src="assets/logo.svg" width="180" height="42" alt="AdBooster" decoding="async" />
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" data-nav-toggle>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav" aria-label="Навигация" data-nav>
+          <a class="nav-link" href="#why">Зачем это нужно</a>
+          <a class="nav-link" href="#how">Как это работает</a>
+          <a class="nav-link" href="#mockups">Как выглядит</a>
+          <a class="nav-link" href="#features">Что вы получите</a>
+          <a class="nav-link" href="#use-cases">Кому подходит</a>
+          <a class="nav-link" href="#own-promo">Свои акции</a>
+          <a class="nav-link" href="#faq">Вопросы</a>
+          <button class="btn btn-primary btn-sm" type="button" data-modal-open data-cta="header">
+            Получить демо
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-label="AdBooster — рекламная платформа для ритейла">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Модуль монетизации от SearchBooster</p>
+            <h1 class="h1">Превратите поиск вашего сайта в источник дохода</h1>
+            <p class="lede">
+              AdBooster позволяет поставщикам и брендам продвигать свои товары в поиске и каталоге вашего интернет-магазина.
+              Они платят за показы и клики — вы получаете дополнительную прибыль, сохраняя полный контроль над тем, что видят покупатели.
+            </p>
+
+            <ul class="value-list" aria-label="Ключевые выгоды">
+              <li>
+                <span class="value-title">Дополнительный доход</span>
+                <span class="value-desc">поставщики и бренды платят за продвижение товаров в вашем поиске и каталоге.</span>
+              </li>
+              <li>
+                <span class="value-title">Вы решаете, что показывать</span>
+                <span class="value-desc">настройте правила: какие товары продвигать, где показывать, сколько рекламы допустимо.</span>
+              </li>
+              <li>
+                <span class="value-title">Прозрачная аналитика</span>
+                <span class="value-desc">отслеживайте путь от показа до покупки, считайте эффективность каждого рубля.</span>
+              </li>
+            </ul>
+
+            <div class="hero-cta">
+              <button class="btn btn-primary" type="button" data-modal-open data-cta="hero-primary">Получить демо</button>
+              <a class="btn btn-ghost" href="#features" data-anchor>Узнать подробнее</a>
+            </div>
+
+            <div class="hero-meta" role="list" aria-label="Возможности">
+              <div class="meta-pill" role="listitem">На сайте и за его пределами</div>
+              <div class="meta-pill" role="listitem">Оплата за клик или показ</div>
+              <div class="meta-pill" role="listitem">Работает в России</div>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <img
+              class="hero-img"
+              src="assets/hero-grid.svg"
+              width="960"
+              height="640"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-mockups" id="mockups" aria-label="Как выглядит реклама">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">Как выглядит реклама на сайте</h2>
+            <p class="subhead">
+              Примеры размещения в поиске, каталоге и карточке товара — всё выглядит естественно и отмечено как промо.
+            </p>
+          </div>
+
+          <div class="mockup-grid">
+            <figure class="mockup-card">
+              <img
+                src="assets/mockup-search.svg"
+                width="900"
+                height="560"
+                alt="Пример поисковой выдачи с промо-товарами"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <h3 class="h3">Поиск по сайту</h3>
+                <p class="muted">
+                  Промо-товары показываются выше органики, отмечены как реклама и остаются релевантными запросу.
+                </p>
+                <div class="mockup-tags" aria-label="Особенности">
+                  <span class="mockup-pill">Позиции 1–3</span>
+                  <span class="mockup-pill">Оплата за клик</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="mockup-card">
+              <img
+                src="assets/mockup-catalog.svg"
+                width="900"
+                height="560"
+                alt="Пример каталога с продвигаемыми товарами"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <h3 class="h3">Каталог и категории</h3>
+                <p class="muted">
+                  В сетке каталога выделяются продвигаемые карточки — они остаются в стиле сайта и не раздражают.
+                </p>
+                <div class="mockup-tags" aria-label="Особенности">
+                  <span class="mockup-pill">Сетка товаров</span>
+                  <span class="mockup-pill">Оплата за показ</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="mockup-card">
+              <img
+                src="assets/mockup-product.svg"
+                width="900"
+                height="560"
+                alt="Пример карточки товара с промо-блоком рекомендаций"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <h3 class="h3">Карточка товара</h3>
+                <p class="muted">
+                  В карточке можно добавить блок промо-рекомендаций: релевантные товары, бренды и комплекты.
+                </p>
+                <div class="mockup-tags" aria-label="Особенности">
+                  <span class="mockup-pill">Рекомендации</span>
+                  <span class="mockup-pill">Таргетинг</span>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="why">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">Почему крупные магазины уже зарабатывают на этом</h2>
+            <p class="subhead">
+              Ваши покупатели уже на сайте и готовы покупать. Поставщики хотят, чтобы их товары увидели первыми.
+              AdBooster соединяет эти интересы: поставщики платят за продвижение, а вы получаете доход — без раздражения покупателей.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3 class="h3">Реклама, которая не мешает покупать</h3>
+              <p>
+                Продвигаемые товары выглядят естественно и отмечены как реклама. Вы сами решаете, сколько рекламы показывать
+                и какие товары допускать к продвижению.
+              </p>
+            </article>
+            <article class="card">
+              <h3 class="h3">Понятная модель заработка</h3>
+              <p>
+                Поставщики участвуют в аукционе: кто предложит больше — того товар покажут выше. Вы устанавливаете
+                минимальные ставки и бюджеты, получаете предсказуемый доход.
+              </p>
+            </article>
+            <article class="card">
+              <h3 class="h3">Бренды доверяют цифрам</h3>
+              <p>
+                Покажите поставщикам полную картину: сколько раз товар показали, сколько кликнули, сколько купили.
+                Когда результат измерим — бренды готовы платить больше.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how" aria-label="Как это работает">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">Как это работает</h2>
+            <p class="subhead">Подключение без переделки сайта. От старта до первых денег — несколько простых шагов.</p>
+          </div>
+
+          <ol class="steps" aria-label="Шаги внедрения">
+            <li class="step">
+              <div class="step-num" aria-hidden="true">1</div>
+              <div class="step-body">
+                <h3 class="h3">Подключаем ваш каталог</h3>
+                <p>
+                  Загружаете список товаров, брендов и категорий через YML-файл — стандартная интеграция с SearchBooster.
+                  Устанавливаем специальный код на сайт для отслеживания событий и продаж.
+                </p>
+                <p class="muted">Работаем по договору, соблюдаем требования российского законодательства.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">2</div>
+              <div class="step-body">
+                <h3 class="h3">Настраиваете правила</h3>
+                <p>
+                  Выбираете, где показывать рекламу: в поиске, в категориях, на странице товара.
+                  Магазин одобряет, какие виды рекламы можно размещать, устанавливает лимиты и требования.
+                </p>
+                <p class="muted">Решаете, какие бренды допускать, какие слова исключить, сколько рекламы показывать.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">3</div>
+              <div class="step-body">
+                <h3 class="h3">Поставщики запускают рекламу</h3>
+                <p>
+                  Бренды и поставщики выбирают товары для продвижения, устанавливают ставки и бюджеты.
+                  Можно вести покупателей как на ваш сайт, так и на внешние страницы.
+                </p>
+                <p class="muted">Таргетинг: регион, ключевые слова поиска, категории каталога, тип устройства, время показа — реклама попадает к нужной аудитории.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">4</div>
+              <div class="step-body">
+                <h3 class="h3">Получаете деньги и отчёты</h3>
+                <p>
+                  Видите полную картину: показы, клики, добавления в корзину, покупки. Считаете возврат на вложения,
+                  выгружаете данные в Excel или подключаете к своей аналитике.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">Что вы получите</h2>
+            <p class="subhead">Всё необходимое для запуска рекламной платформы внутри вашего магазина.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card card-accent">
+              <h3 class="h3">Гибкие рекламные места</h3>
+              <p>
+                Размещайте продвигаемые товары в поиске, категориях и на страницах товаров.
+                Устанавливайте лимиты, контролируйте бюджеты рекламодателей.
+              </p>
+              <ul class="bullets">
+                <li>Оплата за клик или за показ</li>
+                <li>Минимальные и максимальные ставки</li>
+                <li>Равномерное распределение бюджета</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3 class="h3">Полный контроль над рекламой</h3>
+              <p>Вы решаете: какие товары показывать, по каким запросам, в каких регионах, на каких устройствах и в какое время.</p>
+              <ul class="bullets">
+                <li>Чёрные и белые списки брендов</li>
+                <li>Исключение нежелательных запросов</li>
+                <li>Контроль релевантности выдачи</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3 class="h3">Таргетинг: регион, ключевые слова и не только</h3>
+              <p>Реклама показывается с учётом настроек таргетинга. Поставщики задают, кому и когда показывать объявления — вы видите полную картину и при необходимости ограничиваете параметры.</p>
+              <ul class="bullets">
+                <li><strong>Регион</strong> — города и регионы России, доставка в которые актуальна для рекламодателя</li>
+                <li><strong>Ключевые слова</strong> — показ по запросам в поиске и в определённых категориях каталога</li>
+                <li><strong>Устройство</strong> — отдельно десктоп, мобильные или планшеты</li>
+                <li><strong>Время показа</strong> — часы и дни недели для максимальной отдачи</li>
+                <li><strong>Категории и бренды</strong> — привязка к разделам каталога и спискам товаров</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3 class="h3">Прозрачная отчётность</h3>
+              <p>
+                Отслеживайте весь путь покупателя: от показа рекламы до покупки.
+                Делите данные по кампаниям, товарам, категориям и регионам.
+              </p>
+              <ul class="bullets">
+                <li>Расчёт возврата инвестиций</li>
+                <li>Настраиваемые окна отслеживания</li>
+                <li>Выгрузка в Excel, подключение по API</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3 class="h3">Управление доступами</h3>
+              <p>Разграничьте права сотрудников и партнёров. История всех действий сохраняется для контроля.</p>
+              <ul class="bullets">
+                <li>Роли для разных команд</li>
+                <li>Журнал изменений</li>
+                <li>Единый вход через корпоративный аккаунт</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3 class="h3">Простая интеграция</h3>
+              <p>Подключите каталог товаров и события на сайте. Всё работает через простой код или серверное подключение.</p>
+              <ul class="bullets">
+                <li>Загрузка товаров, брендов, категорий</li>
+                <li>Код отслеживания на сайт</li>
+                <li>Автоматизация через API</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3 class="h3">Работа в России</h3>
+              <p>Официальный договор, гарантии работоспособности, техподдержка. Размещение на серверах в РФ.</p>
+              <ul class="bullets">
+                <li>Договор и гарантии уровня обслуживания</li>
+                <li>Техническая поддержка</li>
+                <li>Серверы в России</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="use-cases" aria-label="Кому подходит">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">Кому подходит AdBooster</h2>
+            <p class="subhead">Выигрывают обе стороны: магазин зарабатывает, поставщики получают продажи.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3 class="h3">Интернет-магазинам и маркетплейсам</h3>
+              <ul class="bullets bullets-lg">
+                <li>Дополнительный доход с уже имеющихся посетителей — без раздражающей рекламы.</li>
+                <li>Полный контроль: какие бренды допускать, сколько рекламы показывать, где размещать.</li>
+                <li>Понятные отчёты для бухгалтерии и руководства, выгрузка данных в любом формате.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3 class="h3">Брендам и поставщикам</h3>
+              <ul class="bullets bullets-lg">
+                <li>Ваши товары увидят первыми — именно тогда, когда покупатель готов купить.</li>
+                <li>Чёткие результаты: сколько показали, сколько кликнули, сколько купили.</li>
+                <li>Продвижение как на сайте магазина, так и переходы на ваш собственный сайт.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-own-promo" id="own-promo" aria-label="Продвигайте свои товары">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">Продвигайте собственные товары и акции магазина</h2>
+            <p class="subhead">
+              AdBooster — это не только заработок на рекламе поставщиков. Используйте платформу для продвижения 
+              своих товаров, акций и специальных предложений прямо в поиске и каталоге.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3 class="h3">Акции и распродажи</h3>
+              <p>
+                Выделяйте товары со скидками и специальными предложениями в поиске и категориях. 
+                Покупатели увидят ваши акции первыми — именно тогда, когда ищут товар.
+              </p>
+              <ul class="bullets">
+                <li>Сезонные распродажи</li>
+                <li>Чёрная пятница и праздничные акции</li>
+                <li>Ликвидация остатков</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3 class="h3">Новые поступления</h3>
+              <p>
+                Привлекайте внимание к новинкам. Показывайте свежие товары в топе выдачи, 
+                чтобы покупатели узнавали о новых поступлениях раньше всех.
+              </p>
+              <ul class="bullets">
+                <li>Новые коллекции</li>
+                <li>Эксклюзивные товары</li>
+                <li>Предзаказы</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3 class="h3">Товары с высокой маржой</h3>
+              <p>
+                Продвигайте наиболее прибыльные для вашего магазина товары. 
+                Управляйте ассортиментом и направляйте покупателей к выгодным для вас позициям.
+              </p>
+              <ul class="bullets">
+                <li>Собственные бренды</li>
+                <li>Товары с лучшей маржой</li>
+                <li>Комплекты и наборы</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="cta-inline">
+            <p class="subhead">
+              Полный контроль над приоритетами: вы решаете, что показывать покупателям в первую очередь — 
+              рекламу поставщиков или собственные предложения.
+            </p>
+            <button class="btn btn-primary" type="button" data-modal-open data-cta="own-promo">
+              Узнать подробнее
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-label="Вопросы и ответы">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="h2">Частые вопросы</h2>
+            <p class="subhead">Ответы на главные вопросы о внедрении и работе AdBooster.</p>
+          </div>
+
+          <div class="faq">
+            <details class="faq-item">
+              <summary>Как быстро можно запуститься?</summary>
+              <div class="faq-body">
+                <p>
+                  Зависит от готовности ваших данных. Обычно установка кода, тестирование и запуск занимают 2-4 недели
+                  после загрузки каталога товаров.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Какие данные нужны для начала работы?</summary>
+              <div class="faq-body">
+                <p>
+                  Список товаров с названиями, брендами и категориями. Желательно также цены и остатки.
+                  Для отслеживания переходов на внешние сайты — дополнительный код или серверная интеграция.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Как отслеживать покупки на внешних сайтах?</summary>
+              <div class="faq-body">
+                <p>
+                  При клике на рекламу присваивается уникальный идентификатор. Когда покупатель совершает покупку
+                  на сайте бренда, данные передаются обратно. Вы видите полную картину: от клика до покупки.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Как защититься от нежелательной рекламы?</summary>
+              <div class="faq-body">
+                <p>
+                  Вы сами определяете правила: какие бренды допускать, какие запросы исключить, сколько рекламы
+                  показывать. Можно создавать чёрные и белые списки, ограничивать ставки и бюджеты.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Кто утверждает, какую рекламу показывать на сайте?</summary>
+              <div class="faq-body">
+                <p>
+                  Магазин одобряет, какие виды рекламы можно размещать. Вы задаёте правила и контролируете, что увидят покупатели.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Есть ли договор и техподдержка?</summary>
+              <div class="faq-body">
+                <p>
+                  Да, работаем по официальному договору с гарантиями уровня обслуживания. Предоставляем техподдержку.
+                  По запросу: единый вход через корпоративные системы, журнал изменений, размещение на серверах в России.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Сколько это стоит?</summary>
+              <div class="faq-body">
+                <p>
+                  Стоимость зависит от объёма трафика и требований к интеграции. Запросите демо — расскажем о тарифах
+                  и поможем оценить потенциальный доход для вашего магазина.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-cta" id="demo" aria-label="Получить демо">
+        <div class="container">
+          <div class="cta-card">
+            <div class="cta-copy">
+              <h2 class="h2">Узнайте, сколько вы можете заработать</h2>
+              <p class="subhead">
+                Покажем систему в работе, расскажем про подключение и поможем оценить потенциальный доход для вашего магазина.
+              </p>
+              <ul class="bullets bullets-lg">
+                <li>Демонстрация: как выглядит реклама в поиске и каталоге</li>
+                <li>Экономика: модели оплаты, примеры расчётов</li>
+                <li>Отчётность: какие данные вы и рекламодатели будут видеть</li>
+              </ul>
+            </div>
+
+            <div class="cta-form">
+              <form class="form js-demo-form" data-form-source="page" novalidate>
+                <div class="form-grid">
+                  <label class="field">
+                    <span class="label">Имя</span>
+                    <input name="name" autocomplete="name" required />
+                  </label>
+                  <label class="field">
+                    <span class="label">Компания</span>
+                    <input name="company" autocomplete="organization" required />
+                  </label>
+                  <label class="field">
+                    <span class="label">Email</span>
+                    <input name="email" type="email" autocomplete="email" required />
+                  </label>
+                  <label class="field">
+                    <span class="label">Телефон (опционально)</span>
+                    <input name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+                  </label>
+
+                  <label class="field field-span-2">
+                    <span class="label">Расскажите о вашем магазине</span>
+                    <textarea name="message" rows="3" placeholder="Например: интернет-магазин электроники, 500 000 посетителей в месяц, хотим монетизировать поиск"></textarea>
+                  </label>
+
+                  <!-- Honeypot -->
+                  <label class="field hp" aria-hidden="true">
+                    <span class="label">Сайт компании</span>
+                    <input name="company_site" tabindex="-1" autocomplete="off" />
+                  </label>
+                </div>
+
+                <label class="consent">
+                  <input name="consent" type="checkbox" required />
+                  <span>
+                    Даю согласие на обработку персональных данных для связи по заявке.
+                  </span>
+                </label>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit" data-cta="form-page">Отправить заявку</button>
+                  <p class="form-note muted">
+                    Ответим в течение одного рабочего дня.
+                  </p>
+                </div>
+
+                <div class="form-status" role="status" aria-live="polite"></div>
+              </form>
+
+              <div class="cta-alt">
+                <button class="btn btn-ghost" type="button" data-modal-open data-cta="cta-modal">
+                  Открыть форму в модальном окне
+                </button>
+                <p class="muted">
+                  Или напишите напрямую:
+                  <a class="link" href="mailto:sales@searchbooster.io">sales@searchbooster.io</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.svg" width="160" height="38" alt="AdBooster" decoding="async" loading="lazy" />
+          <p class="muted">
+            AdBooster — рекламная платформа для интернет-магазинов. Поставщики продвигают товары — вы получаете доход.
+          </p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <div class="footer-title">Контакты</div>
+            <a class="link" href="mailto:sales@searchbooster.io">sales@searchbooster.io</a>
+          </div>
+          <div class="footer-col">
+            <div class="footer-title">Документы</div>
+            <a class="link" href="#" data-policy-link rel="nofollow">Политика обработки персональных данных</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span class="muted">© <span data-year></span> <span data-company>SearchBooster</span></span>
+        <span class="muted">Реклама на сайте магазина · Работаем в России</span>
+      </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" hidden data-modal aria-hidden="true">
+      <div class="modal-backdrop" data-modal-close aria-hidden="true"></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="demoTitle" aria-describedby="demoDesc">
+        <button class="modal-close" type="button" aria-label="Закрыть" data-modal-close>×</button>
+
+        <h2 class="h2 modal-title" id="demoTitle">Получить демонстрацию</h2>
+        <p class="muted" id="demoDesc">
+          Оставьте контакты — покажем систему, расскажем про подключение и поможем оценить потенциальный доход.
+        </p>
+
+        <form class="form js-demo-form" data-form-source="modal" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span class="label">Имя</span>
+              <input name="name" autocomplete="name" required />
+            </label>
+            <label class="field">
+              <span class="label">Компания</span>
+              <input name="company" autocomplete="organization" required />
+            </label>
+            <label class="field">
+              <span class="label">Email</span>
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+            <label class="field">
+              <span class="label">Телефон (опционально)</span>
+              <input name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+            </label>
+
+            <label class="field field-span-2">
+              <span class="label">Комментарий (опционально)</span>
+              <textarea name="message" rows="3" placeholder="Расскажите о вашем магазине: тематика, посещаемость, что хотите узнать"></textarea>
+            </label>
+
+            <!-- Honeypot -->
+            <label class="field hp" aria-hidden="true">
+              <span class="label">Сайт компании</span>
+              <input name="company_site" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+
+          <label class="consent">
+            <input name="consent" type="checkbox" required />
+            <span>Даю согласие на обработку персональных данных для связи по заявке.</span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" data-cta="form-modal">Отправить заявку</button>
+            <p class="form-note muted">Ответим в течение одного рабочего дня.</p>
+          </div>
+
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript">
+        Для работы формы нужен JavaScript. Вы можете написать нам напрямую:
+        <a href="mailto:sales@searchbooster.io">sales@searchbooster.io</a>.
+      </div>
+    </noscript>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "AdBooster",
+        "description": "Рекламная платформа для интернет-магазинов: поставщики продвигают товары в вашем поиске и каталоге, вы получаете дополнительный доход.",
+        "brand": { "@type": "Brand", "name": "SearchBooster" },
+        "audience": { "@type": "Audience", "audienceType": "Интернет-магазины и маркетплейсы" }
+      }
+    </script>
+    <script src="app.js" defer></script>
+  </body>
 </html>
+
